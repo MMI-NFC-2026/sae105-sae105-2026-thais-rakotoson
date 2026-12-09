@@ -1,0 +1,729 @@
+/* ==========================================================================
+   DÉVERS — feuille de style
+   Charte « Éditorial sobre » · site mobile uniquement
+
+   1. Variables (mêmes noms que les variables de la maquette Figma)
+   2. Base
+   3. Typographie
+   4. Composants communs : bouton, étiquette, logo
+   5. En-tête et menu
+   6. Pied de page
+   7. Accueil
+   8. Préférences de l'utilisateur
+   ========================================================================== */
+
+
+/* 1. VARIABLES ------------------------------------------------------------- */
+
+:root {
+  /* Couleur / Texte */
+  --texte-principal: #1c1b19;
+  --texte-secondaire: #57534c;
+  --texte-accent: #8e1b1b;
+  --texte-inverse: #f8f6f1;
+  --texte-accent-inverse: #f0dcd6;
+
+  /* Couleur / Surface */
+  --surface-page: #f8f6f1;
+  --surface-encart: #ece8df;
+  --surface-accent: #f0dcd6;
+  --surface-inverse: #1c1b19;
+
+  /* Couleur / Action */
+  --action-fond: #8e1b1b;
+  --action-fond-survol: #6b1414; /* ajouté : état survol, absent de la maquette */
+
+  /* Couleur / Bordure */
+  --bordure-discrete: #d6d0c4;
+  --bordure-forte: #1c1b19;
+  --bordure-inverse: #f8f6f1;
+  --bordure-fine: 1px;
+  --bordure-forte-ep: 2px;
+
+  /* Polices */
+  --police-titre: "Newsreader", Georgia, "Times New Roman", serif;
+  --police-corps: "Libre Franklin", Arial, Helvetica, sans-serif;
+
+  /* Échelle des tailles (maquette à 360 px : 14 / 18 / 22 / 28 / 36 / 44 / 64)
+     Les deux plus grandes rétrécissent un peu sur les écrans de 320 px. */
+  --taille-xs: 0.875rem;                                   /* 14 px */
+  --taille-s: 1.125rem;                                    /* 18 px */
+  --taille-m: 1.375rem;                                    /* 22 px */
+  --taille-l: 1.75rem;                                     /* 28 px */
+  --taille-xl: clamp(1.875rem, 0.5rem + 8vw, 2.25rem);     /* 36 px à 360 px */
+  --taille-2xl: clamp(2.25rem, 0.5rem + 10vw, 2.75rem);    /* 44 px à 360 px */
+  --taille-lettrine: 4rem;                                 /* 64 px */
+
+  /* Échelle des espacements */
+  --espace-2xs: 0.25rem;  /*  4 px */
+  --espace-xs: 0.5rem;    /*  8 px */
+  --espace-s: 0.75rem;    /* 12 px */
+  --espace-m: 1rem;       /* 16 px */
+  --espace-l: 1.5rem;     /* 24 px */
+  --espace-xl: 2.5rem;    /* 40 px */
+  --espace-2xl: 4rem;     /* 64 px */
+
+  --rayon-s: 2px;
+
+  /* Ajouts pour l'intégration */
+  --hauteur-entete: 4rem;   /* 64 px */
+  --cible-tactile: 3rem;    /* 48 px, comme les boutons de la maquette */
+  --contenu-max: 36rem;     /* au-delà, on centre : le site reste un site mobile */
+  --marge: max(var(--espace-l), (100% - var(--contenu-max)) / 2);
+  --focus: var(--texte-accent);
+  --duree: 0.3s;
+}
+
+
+/* 2. BASE ------------------------------------------------------------------ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: var(--hauteur-entete); /* une ancre ne passe pas sous l'en-tête collant */
+}
+
+body {
+  margin: 0;
+  font-family: var(--police-corps);
+  font-size: var(--taille-s);
+  line-height: 1.55;
+  color: var(--texte-principal);
+  background: var(--surface-page);
+}
+
+/* Contrôle du défilement : la page ne bouge plus derrière le menu ouvert */
+body.is-menu-ouvert {
+  overflow: hidden;
+}
+
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--texte-accent);
+  text-underline-offset: 0.15em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Contenu des pages : marges latérales de la maquette (24 px), centré au-delà de 36rem */
+.main > * {
+  padding-inline: var(--marge);
+}
+
+/* Lien d'évitement, visible seulement au clavier */
+.skip-link {
+  position: absolute;
+  top: var(--espace-xs);
+  left: var(--espace-xs);
+  z-index: 100;
+  padding: var(--espace-s) var(--espace-m);
+  font-weight: 700;
+  color: var(--texte-inverse);
+  background: var(--surface-inverse);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Texte lu par les lecteurs d'écran mais invisible */
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+
+/* 3. TYPOGRAPHIE (styles de texte de la maquette) -------------------------- */
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--texte-principal);
+  text-wrap: balance; /* défi de la charte : titres équilibrés */
+}
+
+/* Titre/1 */
+h1 {
+  font-family: var(--police-titre);
+  font-size: var(--taille-2xl);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+/* Titre/2 */
+h2 {
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+}
+
+/* Titre/4 */
+h3 {
+  font-family: var(--police-titre);
+  font-size: var(--taille-m);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+p {
+  margin: 0;
+  hyphens: auto; /* défi de la charte : césure (marche grâce à lang="fr") */
+}
+
+/* Chapô */
+.chapo {
+  font-size: var(--taille-m);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+
+/* 4. COMPOSANTS COMMUNS ---------------------------------------------------- */
+
+/* Bouton (composant « Bouton », type=principal / type=secondaire) */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  min-height: var(--cible-tactile);
+  padding: var(--espace-s) var(--espace-l);
+  font-family: var(--police-corps);
+  font-size: var(--taille-s);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--texte-inverse);
+  text-decoration: none;
+  background: var(--action-fond);
+  border: var(--bordure-forte-ep) solid var(--action-fond);
+  border-radius: var(--rayon-s);
+  cursor: pointer;
+  transition: background-color var(--duree);
+}
+
+.bouton:hover {
+  background: var(--action-fond-survol);
+  border-color: var(--action-fond-survol);
+}
+
+.bouton__icone {
+  flex-shrink: 0;
+  transition: transform var(--duree);
+}
+
+.bouton:hover .bouton__icone {
+  transform: translateX(4px);
+}
+
+.bouton--secondaire {
+  color: var(--texte-principal);
+  background: transparent;
+  border-color: var(--bordure-forte);
+}
+
+.bouton--secondaire:hover {
+  background: var(--surface-accent);
+  border-color: var(--bordure-forte);
+}
+
+/* Étiquette */
+.etiquette {
+  display: inline-block;
+  padding: var(--espace-2xs) var(--espace-s);
+  font-size: var(--taille-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-principal);
+  background: var(--surface-accent);
+  border-radius: var(--rayon-s);
+}
+
+/* Logo : pictogramme + nom */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  margin: 0;
+}
+
+
+/* 5. EN-TÊTE ET MENU ------------------------------------------------------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header__barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--hauteur-entete);
+  padding-left: var(--marge);
+  padding-right: max(var(--espace-s), (100% - var(--contenu-max)) / 2 - var(--espace-s));
+  background: var(--surface-page);
+  border-bottom: var(--bordure-fine) solid var(--bordure-discrete);
+  transition: background-color var(--duree), border-color var(--duree);
+}
+
+.header__logo {
+  min-height: var(--cible-tactile);
+  font-family: var(--police-titre);
+  font-size: var(--taille-m);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--texte-principal);
+  text-decoration: none;
+}
+
+/* Le pictogramme clair ou foncé selon l'état du menu */
+.logo__picto--inverse,
+.header.is-ouvert .logo__picto--clair {
+  display: none;
+}
+
+.header.is-ouvert .logo__picto--inverse {
+  display: block;
+}
+
+/* Bouton du menu : 48 × 48 px */
+.menu-btn {
+  display: grid;
+  place-items: center;
+  width: var(--cible-tactile);
+  height: var(--cible-tactile);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--rayon-s);
+  cursor: pointer;
+}
+
+.menu-btn__icone--fermer,
+.menu-btn[aria-expanded="true"] .menu-btn__icone--ouvrir {
+  display: none;
+}
+
+.menu-btn[aria-expanded="true"] .menu-btn__icone--fermer {
+  display: block;
+}
+
+/* Menu ouvert : tout l'écran passe en surface inverse (maquette « État — menu ouvert ») */
+.header.is-ouvert {
+  --focus: var(--texte-inverse);
+}
+
+.header.is-ouvert .header__barre {
+  background: var(--surface-inverse);
+  border-bottom-color: var(--surface-inverse);
+}
+
+.header.is-ouvert .header__logo {
+  color: var(--texte-inverse);
+}
+
+.nav {
+  position: fixed;
+  inset: var(--hauteur-entete) 0 0 0;
+  overflow-y: auto;
+  padding: var(--espace-xl) var(--marge) var(--espace-2xl);
+  background: var(--surface-inverse);
+  /* Fermé : invisible ET hors de l'ordre de tabulation (visibility) */
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(-1rem);
+  transition:
+    opacity var(--duree) ease,
+    transform var(--duree) ease,
+    visibility 0s linear var(--duree);
+}
+
+.nav.is-ouvert {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--duree) ease,
+    transform var(--duree) ease,
+    visibility 0s;
+}
+
+.nav__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Titre/2 en inverse */
+.nav__lien {
+  display: inline-block;
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--texte-inverse);
+  text-decoration: none;
+}
+
+.nav__lien:hover {
+  color: var(--texte-accent-inverse);
+}
+
+/* Page courante : couleur ET soulignement (pas seulement la couleur) */
+.nav__lien[aria-current="page"] {
+  color: var(--texte-accent-inverse);
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.15em;
+}
+
+/* Recherche dans le menu */
+.recherche {
+  margin-top: var(--espace-2xl);
+}
+
+.recherche__label {
+  display: block;
+  margin-bottom: var(--espace-xs);
+  font-weight: 700;
+  color: var(--texte-inverse);
+}
+
+.recherche__ligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-xs);
+}
+
+.recherche__champ {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-s);
+  font: inherit;
+  color: var(--texte-principal);
+  background: var(--surface-page);
+  border: var(--bordure-forte-ep) solid var(--bordure-inverse);
+  border-radius: var(--rayon-s);
+}
+
+.recherche__btn {
+  min-height: var(--cible-tactile);
+  padding: var(--espace-s) var(--espace-l);
+  font: inherit;
+  font-weight: 700;
+  color: var(--texte-inverse);
+  background: transparent;
+  border: var(--bordure-forte-ep) solid var(--bordure-inverse);
+  border-radius: var(--rayon-s);
+  cursor: pointer;
+}
+
+.recherche__btn:hover {
+  color: var(--texte-principal);
+  background: var(--texte-inverse);
+}
+
+
+/* 6. PIED DE PAGE ---------------------------------------------------------- */
+
+.footer {
+  --focus: var(--texte-inverse);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  padding: var(--espace-2xl) var(--marge) var(--espace-xl);
+  color: var(--texte-inverse);
+  background: var(--surface-inverse);
+}
+
+/* Titre/3 */
+.footer__nom {
+  font-family: var(--police-titre);
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.footer__infos {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xs);
+}
+
+.footer__slogan {
+  font-weight: 700;
+}
+
+.footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__contact-item {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+}
+
+.footer__lien {
+  color: var(--texte-inverse);
+  text-decoration: none;
+}
+
+.footer__lien:hover {
+  color: var(--texte-accent-inverse);
+  text-decoration: underline;
+}
+
+/* Le filet de la maquette = bordure haute de la navigation */
+.footer__nav {
+  padding-top: var(--espace-l);
+  border-top: var(--bordure-fine) solid var(--bordure-inverse);
+}
+
+.footer__liste {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Liens de 44 px de haut (cible tactile) au lieu de 28 px + 12 px d'écart */
+.footer__liste .footer__lien {
+  display: inline-block;
+  padding-block: var(--espace-xs);
+}
+
+/* Petit */
+.footer__copyright {
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-accent-inverse);
+}
+
+
+/* 7. ACCUEIL --------------------------------------------------------------- */
+
+/* Sections : 64 px en haut et en bas, 24 px entre les éléments */
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-l);
+  padding-block: var(--espace-2xl);
+}
+
+.section--encart {
+  background: var(--surface-encart);
+}
+
+/* Accroche */
+.accroche {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding-block: var(--espace-xl) var(--espace-2xl);
+}
+
+.accroche__img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: var(--rayon-s);
+}
+
+/* Cartes de cours (composant « Carte atelier ») */
+.cartes {
+  display: grid;
+  gap: var(--espace-l);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-xs);
+  height: 100%;
+  padding: 0 var(--espace-m) var(--espace-l);
+  overflow: hidden;
+  background: var(--surface-page);
+  border: var(--bordure-fine) solid var(--bordure-discrete);
+  border-radius: var(--rayon-s);
+}
+
+.carte__img {
+  order: -1; /* l'image passe au-dessus, le HTML garde un ordre logique */
+  width: calc(100% + 2 * var(--espace-m));
+  max-width: none;
+  height: 11rem; /* 176 px */
+  margin: 0 calc(-1 * var(--espace-m)) var(--espace-xs);
+  object-fit: cover;
+  background: var(--surface-encart);
+}
+
+.carte__lien {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Toute la carte est cliquable, mais il n'y a qu'un lien à lire */
+.carte__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.carte__lien:hover {
+  text-decoration: underline;
+}
+
+.carte:has(.carte__lien:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.carte__lien:focus-visible {
+  outline: none;
+}
+
+/* Petit, texte secondaire, icône 16 px */
+.carte__info {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+.carte__icone {
+  flex-shrink: 0;
+}
+
+/* Votre première séance */
+.etapes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.etapes__item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: var(--espace-m);
+  row-gap: var(--espace-2xs);
+  counter-increment: etape;
+}
+
+/* Le chiffre en Titre/2 accent */
+.etapes__item::before {
+  content: counter(etape);
+  grid-row: span 2;
+  min-width: 1.5rem;
+  font-family: var(--police-titre);
+  font-size: var(--taille-xl);
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--texte-accent);
+}
+
+.etapes__texte {
+  color: var(--texte-secondaire);
+}
+
+/* Témoignage */
+.temoignage {
+  --focus: var(--texte-inverse);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin: 0;
+  padding-block: var(--espace-2xl);
+  background: var(--surface-inverse);
+}
+
+.temoignage__citation {
+  margin: 0;
+  font-family: var(--police-titre);
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--texte-inverse);
+}
+
+.temoignage__auteur {
+  font-weight: 700;
+  color: var(--texte-accent-inverse);
+}
+
+/* Adhésion */
+.appel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  padding-block: var(--espace-2xl);
+}
+
+
+/* 8. PRÉFÉRENCES DE L'UTILISATEUR ------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
