@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mentions légales — Dévers</title>
+  <meta name="description" content="Mentions légales du site de Dévers : éditeur, hébergement, données personnelles et crédits.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&amp;family=Newsreader:opsz,wght@6..72,600;6..72,800&amp;display=swap">
+  <link rel="stylesheet" href="src/css/style.css">
+  <script src="src/js/menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="header">
+    <div class="header__barre">
+      <a class="logo header__logo" href="index.html">
+        <img class="logo__picto logo__picto--clair" src="medias/icones/logo-triangle.svg" alt="" width="24" height="24">
+        <img class="logo__picto logo__picto--inverse" src="medias/icones/logo-triangle-inverse.svg" alt="" width="24" height="24">
+        <span class="logo__nom">Dévers</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <img class="menu-btn__icone menu-btn__icone--ouvrir" src="medias/icones/menu.svg" alt="" width="24" height="24">
+        <img class="menu-btn__icone menu-btn__icone--fermer" src="medias/icones/fermer-inverse.svg" alt="" width="24" height="24">
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+    <nav class="nav" id="menu" aria-label="Menu principal">
+      <ul class="nav__liste">
+        <li class="nav__item"><a class="nav__lien" href="index.html">Accueil</a></li>
+        <li class="nav__item"><a class="nav__lien" href="cours.html">Les cours</a></li>
+        <li class="nav__item"><a class="nav__lien" href="l-association.html">L’association</a></li>
+        <li class="nav__item"><a class="nav__lien" href="contact.html">Contact</a></li>
+      </ul>
+      <form class="recherche" role="search" action="cours.html" method="get">
+        <label class="recherche__label" for="recherche">Rechercher un cours</label>
+        <div class="recherche__ligne">
+          <input class="recherche__champ" id="recherche" type="search" name="q">
+          <button class="recherche__btn" type="submit">Rechercher</button>
+        </div>
+      </form>
+    </nav>
+  </header>
+
+  <main class="main" id="contenu">
+
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol class="ariane__liste">
+        <li class="ariane__item"><a class="ariane__lien" href="index.html">Accueil</a></li>
+        <li class="ariane__item"><span aria-current="page">Mentions légales</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="page__titre">Mentions légales</h1>
+
+    <section class="section" aria-labelledby="editeur-titre">
+      <h2 class="section__titre" id="editeur-titre">Éditeur du site</h2>
+      <p>Association Dévers, loi 1901, 18 rue de la Halle, 25200 Grand-Charmont. Directeur de la publication : Hugo Tisserand.</p>
+    </section>
+
+    <section class="section" aria-labelledby="hebergement-titre">
+      <h2 class="section__titre" id="hebergement-titre">Hébergement</h2>
+      <!-- À COMPLÉTER le jour de la mise en ligne : raison sociale et adresse exactes, recopiées depuis netlify.com -->
+      <p>Netlify, Inc. — [adresse à compléter].</p>
+    </section>
+
+    <section class="section" aria-labelledby="donnees-titre">
+      <h2 class="section__titre" id="donnees-titre">Données personnelles</h2>
+      <p>Les données du formulaire de contact servent uniquement à répondre à votre demande. Elles ne sont ni cédées ni conservées au-delà d’un an. Vous pouvez demander leur suppression à <a href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>.</p>
+    </section>
+
+    <section class="section" aria-labelledby="credits-titre">
+      <h2 class="section__titre" id="credits-titre">Crédits</h2>
+      <p>Site réalisé par Thais Rakotoson, étudiant·e en BUT MMI, dans le cadre d’une SAÉ — client fictif.</p>
+      <p>Photographies publiées sur <a href="https://unsplash.com">Unsplash</a> sous licence Unsplash :</p>
+      <ul class="credits">
+        <li><a href="https://unsplash.com/@ynsplt">Yns Plt</a> (photo d’accroche)</li>
+        <li><a href="https://unsplash.com/@silverkblack">Vitaly Gariev</a> (Petits grimpeurs, Ados en bloc, Grimpe en famille)</li>
+        <li><a href="https://unsplash.com/@betaboulders">Beta Boulders</a> (Premiers pas adultes)</li>
+        <li><a href="https://unsplash.com/@nathan_cima">Nathan Cima</a> (Technique et lecture de bloc, galeries des fiches)</li>
+        <li><a href="https://unsplash.com/@alightproduction_by_sabrinawendl">Sabrina Wendl</a> (Entraînement compétition)</li>
+        <li><a href="https://unsplash.com/@xokvictor">Viktor Bystrov</a> (galerie de la fiche Petits grimpeurs)</li>
+        <li><a href="https://unsplash.com/@tofanteo">Tofan Teodor</a> (galerie de la fiche Technique et lecture de bloc)</li>
+      </ul>
+      <p>Vidéo : [auteur, Pexels]. Polices : Newsreader et Libre Franklin, via Google Fonts (licence SIL Open Font License). Icônes : Lucide (licence ISC).</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="logo footer__logo">
+      <img class="logo__picto" src="medias/icones/logo-triangle-inverse.svg" alt="" width="24" height="24">
+      <span class="footer__nom">Dévers</span>
+    </p>
+    <div class="footer__infos">
+      <p class="footer__slogan">Salle d’escalade associative</p>
+      <p>18 rue de la Halle, 25200 Grand-Charmont</p>
+      <p>du lundi au vendredi, 17 h – 22 h · samedi et dimanche, 10 h – 19 h</p>
+    </div>
+    <ul class="footer__contact">
+      <li class="footer__contact-item">
+        <img src="medias/icones/courriel-inverse.svg" alt="Courriel :" width="20" height="20">
+        <a class="footer__lien" href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>
+      </li>
+      <li class="footer__contact-item">
+        <img src="medias/icones/telephone-inverse.svg" alt="Téléphone :" width="20" height="20">
+        <a class="footer__lien" href="tel:+33353010077">03 53 01 00 77</a>
+      </li>
+    </ul>
+    <nav class="footer__nav" aria-label="Liens du pied de page">
+      <ul class="footer__liste">
+        <li><a class="footer__lien" href="cours.html">Les cours</a></li>
+        <li><a class="footer__lien" href="l-association.html">L’association</a></li>
+        <li><a class="footer__lien" href="contact.html">Contact</a></li>
+        <li><a class="footer__lien" href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="footer__copyright">© 2027 Dévers — association loi 1901</p>
+  </footer>
+</body>
+</html>

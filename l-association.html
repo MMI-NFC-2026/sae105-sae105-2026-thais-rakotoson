@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>L’association — Dévers</title>
+  <meta name="description" content="Dévers, association de grimpeurs créée en 2015 : 450 adhérents et une salle de bloc ouverte sept jours sur sept.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;700&amp;family=Newsreader:opsz,wght@6..72,600;6..72,800&amp;display=swap">
+  <link rel="stylesheet" href="src/css/style.css">
+  <script src="src/js/menu.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="header">
+    <div class="header__barre">
+      <a class="logo header__logo" href="index.html">
+        <img class="logo__picto logo__picto--clair" src="medias/icones/logo-triangle.svg" alt="" width="24" height="24">
+        <img class="logo__picto logo__picto--inverse" src="medias/icones/logo-triangle-inverse.svg" alt="" width="24" height="24">
+        <span class="logo__nom">Dévers</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <img class="menu-btn__icone menu-btn__icone--ouvrir" src="medias/icones/menu.svg" alt="" width="24" height="24">
+        <img class="menu-btn__icone menu-btn__icone--fermer" src="medias/icones/fermer-inverse.svg" alt="" width="24" height="24">
+        <span class="visually-hidden">Menu</span>
+      </button>
+    </div>
+    <nav class="nav" id="menu" aria-label="Menu principal">
+      <ul class="nav__liste">
+        <li class="nav__item"><a class="nav__lien" href="index.html">Accueil</a></li>
+        <li class="nav__item"><a class="nav__lien" href="cours.html">Les cours</a></li>
+        <li class="nav__item"><a class="nav__lien" href="l-association.html" aria-current="page">L’association</a></li>
+        <li class="nav__item"><a class="nav__lien" href="contact.html">Contact</a></li>
+      </ul>
+      <form class="recherche" role="search" action="cours.html" method="get">
+        <label class="recherche__label" for="recherche">Rechercher un cours</label>
+        <div class="recherche__ligne">
+          <input class="recherche__champ" id="recherche" type="search" name="q">
+          <button class="recherche__btn" type="submit">Rechercher</button>
+        </div>
+      </form>
+    </nav>
+  </header>
+
+  <main class="main" id="contenu">
+
+    <nav class="ariane" aria-label="Fil d’Ariane">
+      <ol class="ariane__liste">
+        <li class="ariane__item"><a class="ariane__lien" href="index.html">Accueil</a></li>
+        <li class="ariane__item"><span aria-current="page">L’association</span></li>
+      </ol>
+    </nav>
+
+    <h1 class="page__titre">L’association</h1>
+    <p class="page__intro chapo">Dévers est une association de grimpeurs créée en 2015 : 450 adhérents, une salle de bloc ouverte sept jours sur sept, et des bénévoles qui ouvrent eux-mêmes les blocs.</p>
+
+    <!-- VIDÉO : « Une séance de bloc », 1 min 10, sous-titrée.
+         À télécharger sur Pexels (recherche « bouldering gym climbing »), puis :
+    <figure class="video">
+      <video class="video__lecteur" controls preload="none" poster="medias/video-affiche.jpg" width="640" height="360">
+        <source src="medias/seance-de-bloc.mp4" type="video/mp4">
+        <track kind="captions" src="medias/seance-de-bloc.vtt" srclang="fr" label="Français" default>
+      </video>
+      <figcaption class="video__legende">Une séance de bloc — 1 min 10, sous-titrée</figcaption>
+    </figure>
+    -->
+
+    <section class="section" aria-labelledby="histoire-titre">
+      <h2 class="section__titre" id="histoire-titre">Notre histoire</h2>
+      <p>Avant Dévers, les grimpeurs du Pays de Montbéliard faisaient une heure de route pour trouver une salle. En 2015, une bande d’amis a loué un ancien entrepôt et construit les premiers murs pendant six mois de week-ends.</p>
+      <p>Les murs ont grandi avec l’association : un grand dévers, une zone pour les enfants, un espace d’entraînement. Les blocs sont toujours démontés et remontés par les bénévoles, chaque mois, couleur par couleur.</p>
+    </section>
+
+    <figure class="temoignage">
+      <blockquote class="temoignage__citation">
+        <p>« Un bloc, c’est un problème à résoudre. Et on le résout rarement seul : quelqu’un, en bas, a toujours une idée. »</p>
+      </blockquote>
+      <figcaption class="temoignage__auteur">Antoine Mercier, ouvreur bénévole</figcaption>
+    </figure>
+
+    <section class="section" aria-labelledby="equipe-titre">
+      <h2 class="section__titre" id="equipe-titre">L’équipe</h2>
+      <ul class="equipe">
+        <li class="equipe__membre"><span class="equipe__nom">Hugo Tisserand</span> <span class="equipe__role">Président</span></li>
+        <li class="equipe__membre"><span class="equipe__nom">Sarah Lopez</span> <span class="equipe__role">Monitrice diplômée d’État</span></li>
+        <li class="equipe__membre"><span class="equipe__nom">Antoine Mercier</span> <span class="equipe__role">Ouvreur bénévole</span></li>
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="partenaires-titre">
+      <h2 class="section__titre" id="partenaires-titre">Nos partenaires</h2>
+      <!-- Logos fictifs à dessiner : remplacer chaque nom par <img alt="Nom du partenaire"> -->
+      <ul class="partenaires">
+        <li class="partenaires__item">Vertical Shop</li>
+        <li class="partenaires__item">Les Prises du Jura</li>
+        <li class="partenaires__item">Cabinet de kinésithérapie du Parc</li>
+        <li class="partenaires__item">Ensemble Sport Adapté</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="logo footer__logo">
+      <img class="logo__picto" src="medias/icones/logo-triangle-inverse.svg" alt="" width="24" height="24">
+      <span class="footer__nom">Dévers</span>
+    </p>
+    <div class="footer__infos">
+      <p class="footer__slogan">Salle d’escalade associative</p>
+      <p>18 rue de la Halle, 25200 Grand-Charmont</p>
+      <p>du lundi au vendredi, 17 h – 22 h · samedi et dimanche, 10 h – 19 h</p>
+    </div>
+    <ul class="footer__contact">
+      <li class="footer__contact-item">
+        <img src="medias/icones/courriel-inverse.svg" alt="Courriel :" width="20" height="20">
+        <a class="footer__lien" href="mailto:salut@devers-escalade.fr">salut@devers-escalade.fr</a>
+      </li>
+      <li class="footer__contact-item">
+        <img src="medias/icones/telephone-inverse.svg" alt="Téléphone :" width="20" height="20">
+        <a class="footer__lien" href="tel:+33353010077">03 53 01 00 77</a>
+      </li>
+    </ul>
+    <nav class="footer__nav" aria-label="Liens du pied de page">
+      <ul class="footer__liste">
+        <li><a class="footer__lien" href="cours.html">Les cours</a></li>
+        <li><a class="footer__lien" href="l-association.html">L’association</a></li>
+        <li><a class="footer__lien" href="contact.html">Contact</a></li>
+        <li><a class="footer__lien" href="mentions-legales.html">Mentions légales</a></li>
+      </ul>
+    </nav>
+    <p class="footer__copyright">© 2027 Dévers — association loi 1901</p>
+  </footer>
+</body>
+</html>
