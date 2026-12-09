@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 144" width="300" height="144">
+  <title>Les Prises du Jura</title>
+  <path d="M14 112L52 48l18 26 16-22 34 60Z" fill="#1c1b19"/>
+  <circle cx="58" cy="92" r="7" fill="#f8f6f1"/>
+  <text x="132" y="64" font-family="Georgia, 'Times New Roman', serif" font-size="24" font-style="italic" fill="#1c1b19">Les Prises</text>
+  <text x="132" y="104" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#1c1b19">du Jura</text>
+</svg>

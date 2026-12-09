@@ -717,6 +717,53 @@ p {
 }
 
 
+/* L'ASSOCIATION ------------------------------------------------------------ */
+
+/* Vidéo 16/9 */
+.video {
+  margin: var(--espace-l) 0 0;
+}
+
+.video__lecteur {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--surface-inverse);
+  border-radius: var(--rayon-s);
+}
+
+.video__legende {
+  margin-top: var(--espace-xs);
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* Logos des partenaires : grille 2 × 2, cases de 150 × 72 px comme la maquette */
+.partenaires {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--espace-s);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partenaires__item {
+  display: grid;
+  place-items: center;
+  padding: var(--espace-xs);
+  background: var(--surface-page);
+  border: var(--bordure-fine) solid var(--bordure-discrete);
+  border-radius: var(--rayon-s);
+}
+
+.partenaires__logo {
+  width: 100%;
+  max-width: 150px;
+}
+
+
 /* 8. PRÉFÉRENCES DE L'UTILISATEUR ------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
