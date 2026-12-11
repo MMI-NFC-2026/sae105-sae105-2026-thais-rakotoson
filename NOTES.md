@@ -41,6 +41,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Toutes les cibles tactiles font au moins 44 px, et les boutons 48 px comme dans la maquette.
 - Menu : `aria-expanded`, fermeture avec Échap, et le reste de la page devient `inert` tant qu'il est ouvert.
 - Carrousel : les boutons s'appellent « Cours précédent » et « Cours suivant », et le compteur est lu par les lecteurs d'écran (`aria-live`). Au bout du carrousel, un bouton se désactive : le focus passe alors sur l'autre bouton au lieu de se perdre.
+- Formulaire : les trois questions pour la séance d'essai (ticket n° 2) sont regroupées dans un `fieldset` avec sa `legend`, et « A déjà grimpé ? » est un groupe de boutons radio.
 - Formulaire : chaque champ a son `label`, l'aide est reliée au champ (`aria-describedby`), et un champ n'est signalé en erreur qu'après avoir été rempli (`:user-invalid`).
 - La vidéo a des sous-titres (`.vtt`). Comme elle n'a pas de son, ils décrivent ce qu'on voit.
 - Les animations sont coupées si l'utilisateur l'a demandé (`prefers-reduced-motion`).
@@ -57,11 +58,12 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le JavaScript
 
-Trois scripts dans `src/js/`, chargés avec `defer`. Chacun commence par un commentaire qui donne l'adresse de la page où on le voit.
+Quatre scripts dans `src/js/`, chargés avec `defer`. Chacun commence par un commentaire qui donne l'adresse de la page où on le voit.
 
 - `menu.js` : le menu rétractable, sur toutes les pages.
 - `carrousel.js` : le carrousel des cours de l'accueil. Les cartes défilent au doigt grâce à `scroll-snap` en CSS, et le script ajoute les boutons et le compteur.
 - `filtres.js` : les filtres de la page des cours (public, niveau) et la recherche du menu (`cours.html?q=…`), sans tenir compte des accents.
+- `agrandir-photos.js` (ticket client n° 3) : sur les deux fiches, chaque photo s'ouvre en grand par-dessus la page, avec sa légende et des boutons précédente / suivante / fermer. J'ai utilisé un `<dialog>` ouvert avec `showModal()` : le focus reste dedans et Échap le ferme sans code en plus. À la fermeture, je rends le focus à la photo de départ, et la page ne défile pas derrière (`body:has(.visionneuse[open])`), donc on revient au même endroit.
 - Tout marche aussi sans JavaScript : les cartes restent l'une sous l'autre, le formulaire de filtre recharge la page, et les boutons du carrousel restent cachés (`hidden`).
 - Difficulté : le compteur du carrousel doit suivre aussi quand on fait défiler au doigt. Je retrouve la carte affichée à partir de `scrollLeft`, en comptant l'écart entre les cartes.
 

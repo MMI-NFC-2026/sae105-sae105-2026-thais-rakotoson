@@ -1035,6 +1035,104 @@ p {
   border-radius: var(--rayon-s);
 }
 
+/* Photos des fiches en grand (ticket n° 3, src/js/agrandir-photos.js) */
+.agrandir {
+  display: block;
+  width: 100%;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--rayon-s);
+  cursor: zoom-in;
+}
+
+.agrandir:hover img {
+  opacity: 0.9;
+}
+
+/* La page ne défile pas derrière la photo ouverte : on la retrouve au même endroit */
+body:has(.visionneuse[open]) {
+  overflow: hidden;
+}
+
+.visionneuse {
+  --focus: var(--texte-inverse);
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: var(--espace-s) var(--marge) var(--espace-l);
+  color: var(--texte-inverse);
+  background: var(--surface-inverse);
+  border: 0;
+}
+
+.visionneuse[open] {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+}
+
+.visionneuse::backdrop {
+  background: var(--surface-inverse);
+}
+
+.visionneuse__fermer {
+  align-self: flex-end;
+}
+
+.visionneuse__figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--espace-s);
+  min-height: 0;
+  margin: 0;
+}
+
+.visionneuse__img {
+  width: 100%;
+  min-height: 0;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.visionneuse__legende {
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-accent-inverse);
+}
+
+.visionneuse__controles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.visionneuse__btn {
+  display: grid;
+  place-items: center;
+  width: var(--cible-tactile);
+  height: var(--cible-tactile);
+  padding: 0;
+  background: transparent;
+  border: var(--bordure-fine) solid var(--bordure-inverse);
+  border-radius: var(--rayon-s);
+  cursor: pointer;
+}
+
+.visionneuse__btn:hover {
+  background: var(--action-fond);
+  border-color: var(--action-fond);
+}
+
+.visionneuse__position {
+  font-size: var(--taille-xs);
+  color: var(--texte-inverse);
+}
+
 /* --- L'association --- */
 
 .video {
