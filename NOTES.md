@@ -56,7 +56,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 ## Le poids des pages
 
 - Les photos sont redimensionnées à 800 px de large (1200 px pour l'accroche) et compressées en JPEG.
-- Les icônes, les logos des partenaires et le plan d'accès sont en SVG, à moins de 2 Ko chacun.
+- Les icônes et les logos des partenaires sont en SVG, à moins de 2 Ko chacun. Le plan d'accès est un extrait de carte OpenStreetMap enregistré en JPEG (43 Ko), plutôt qu'une carte interactive qui chargerait des dizaines de fichiers.
 - `loading="lazy"` sur les images en bas de page, et `width` et `height` partout pour que la page ne saute pas pendant le chargement.
 - La vidéo pèse 3,7 Mo, mais elle a `preload="none"` : tant qu'on n'appuie pas sur lecture, seule son affiche (50 Ko) est chargée.
 - Je ne charge que quatre graisses de police.
