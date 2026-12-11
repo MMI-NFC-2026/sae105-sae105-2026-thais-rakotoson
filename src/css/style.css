@@ -70,8 +70,8 @@
   /* Ajouts pour l'intégration */
   --hauteur-entete: 4rem;   /* 64 px */
   --cible-tactile: 3rem;    /* 48 px, comme les boutons de la maquette */
-  --contenu-max: 36rem;     /* au-delà, on centre : le site reste un site mobile */
-  --marge: max(var(--espace-l), (100% - var(--contenu-max)) / 2);
+  --contenu-max: 30rem;     /* 480 px : largeur d'un grand téléphone. Le site est mobile uniquement */
+  --marge: var(--espace-l);
   --focus: var(--texte-accent);
   --duree: 0.3s;
 }
@@ -91,8 +91,17 @@ html {
   scroll-padding-top: var(--hauteur-entete); /* une ancre ne passe pas sous l'en-tête collant */
 }
 
+/* Site mobile uniquement : sur un écran plus large, la page garde une largeur de téléphone,
+   centrée sur un fond plus sombre */
+html {
+  background: var(--surface-encart);
+}
+
 body {
-  margin: 0;
+  max-width: var(--contenu-max);
+  min-height: 100vh;
+  margin: 0 auto;
+  box-shadow: 0 0 0 var(--bordure-fine) var(--bordure-discrete);
   font-family: var(--police-corps);
   font-size: var(--taille-s);
   line-height: 1.55;
@@ -293,7 +302,7 @@ p {
   justify-content: space-between;
   height: var(--hauteur-entete);
   padding-left: var(--marge);
-  padding-right: max(var(--espace-s), (100% - var(--contenu-max)) / 2 - var(--espace-s));
+  padding-right: var(--espace-s);
   background: var(--surface-page);
   border-bottom: var(--bordure-fine) solid var(--bordure-discrete);
   transition: background-color var(--duree), border-color var(--duree);
@@ -358,6 +367,7 @@ p {
 .nav {
   position: fixed;
   inset: var(--hauteur-entete) 0 0 0;
+  inset-inline: max(0px, (100% - var(--contenu-max)) / 2); /* le menu reste dans la colonne de la page */
   overflow-y: auto;
   padding: var(--espace-xl) var(--marge) var(--espace-2xl);
   background: var(--surface-inverse);
@@ -1066,10 +1076,10 @@ body:has(.visionneuse[open]) {
 .visionneuse {
   --focus: var(--texte-inverse);
   width: 100%;
-  max-width: none;
+  max-width: var(--contenu-max); /* la photo agrandie reste dans la colonne de la page */
   height: 100%;
   max-height: none;
-  margin: 0;
+  margin: 0 auto;
   padding: var(--espace-s) var(--marge) var(--espace-l);
   color: var(--texte-inverse);
   background: var(--surface-inverse);
