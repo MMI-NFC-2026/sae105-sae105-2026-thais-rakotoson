@@ -925,7 +925,8 @@ p {
   margin-top: var(--espace-s);
 }
 
-/* Défi de la charte : lettrine sur deux lignes du chapô (fiches, cours, association, contact) */
+/* Défi de la charte : lettrine sur deux lignes du chapô (accueil, fiches, cours, association, contact) */
+.accroche__chapo::first-letter,
 .fiche__chapo::first-letter,
 .page__intro::first-letter {
   -webkit-initial-letter: 2;
@@ -938,6 +939,7 @@ p {
 
 /* Navigateurs sans initial-letter (Firefox) : lettrine flottante de 64 px */
 @supports not ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
+  .accroche__chapo::first-letter,
   .fiche__chapo::first-letter,
   .page__intro::first-letter {
     float: left;

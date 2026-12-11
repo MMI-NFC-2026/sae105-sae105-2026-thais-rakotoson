@@ -34,7 +34,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le défi de ma charte
 
-- **Lettrine** sur le chapô des deux fiches de cours et des pages « Les cours », « L'association » et « Contact » : `::first-letter` avec `initial-letter: 2`, en Newsreader 800 et en couleur accent, comme dans la maquette. Elle occupe exactement deux lignes du chapô.
+- **Lettrine** sur le chapô de l'accueil, des deux fiches de cours et des pages « Les cours », « L'association » et « Contact » : `::first-letter` avec `initial-letter: 2`, en Newsreader 800 et en couleur accent, comme dans la maquette. Elle occupe exactement deux lignes du chapô.
 - Difficulté : Firefox ne connaît pas `initial-letter`. Avec `@supports not (…)`, je lui donne à la place une lettrine flottante de 64 px (`float: left`), presque identique.
 - La lettrine est faite en CSS, donc la première lettre reste dans le texte. Un lecteur d'écran lit « Un cours… » normalement, et pas « U… n cours ».
 - **Titres équilibrés** : `text-wrap: balance` sur tous les titres, pour éviter un mot tout seul sur la dernière ligne.
