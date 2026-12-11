@@ -6,6 +6,12 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 - J'ai intégré les huit écrans de la maquette Figma (les sept pages et la 404) en reprenant ses variables : couleurs, tailles, espacements.
 - Ce qui manquait à la maquette, je l'ai ajouté dans Figma aussi, pour qu'elle reste fidèle au site : le champ de recherche du menu, les logos des partenaires, l'affiche de la vidéo et le plan d'accès.
+- Après les retours du prof sur la maquette, j'ai fait ces changements :
+  - j'ai mis la lettrine sur les chapôs de toutes les pages intérieures, pas seulement sur « Petits grimpeurs » ;
+  - j'ai équilibré les titres sur deux lignes ;
+  - j'ai remplacé tous les emplacements gris par les vraies photos, les logos et le plan ;
+  - j'ai ajouté les questions de la séance d'essai (ticket n° 2) et la photo agrandie (ticket n° 3, page Composants).
+- Les cartes de cours, l'en-tête et le pied de page étaient déjà des instances des composants « Carte atelier », « En-tête » et « Pied de page » sur tous les écrans.
 - La maquette annonçait une vidéo de « 1 min 10 ». Sur Pexels, les clips de salle de bloc font 20 à 30 secondes. J'en ai pris un de 28 s, et la légende donne la vraie durée.
 
 ## Le HTML
@@ -28,7 +34,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 
 ## Le défi de ma charte
 
-- **Lettrine** sur le chapô des deux fiches de cours : `::first-letter` avec `initial-letter: 2`, en Newsreader 800 et en couleur accent, comme dans la maquette. Elle occupe exactement deux lignes du chapô.
+- **Lettrine** sur le chapô des deux fiches de cours et des pages « Les cours », « L'association » et « Contact » : `::first-letter` avec `initial-letter: 2`, en Newsreader 800 et en couleur accent, comme dans la maquette. Elle occupe exactement deux lignes du chapô.
 - Difficulté : Firefox ne connaît pas `initial-letter`. Avec `@supports not (…)`, je lui donne à la place une lettrine flottante de 64 px (`float: left`), presque identique.
 - La lettrine est faite en CSS, donc la première lettre reste dans le texte. Un lecteur d'écran lit « Un cours… » normalement, et pas « U… n cours ».
 - **Titres équilibrés** : `text-wrap: balance` sur tous les titres, pour éviter un mot tout seul sur la dernière ligne.
