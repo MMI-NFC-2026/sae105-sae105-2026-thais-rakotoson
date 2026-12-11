@@ -49,7 +49,7 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : c
 - Carrousel : les boutons s'appellent « Cours précédent » et « Cours suivant », et le compteur est lu par les lecteurs d'écran (`aria-live`). Au bout du carrousel, un bouton se désactive : le focus passe alors sur l'autre bouton au lieu de se perdre.
 - Formulaire : les trois questions pour la séance d'essai (ticket n° 2) sont regroupées dans un `fieldset` avec sa `legend`, et « A déjà grimpé ? » est un groupe de boutons radio.
 - Formulaire : chaque champ a son `label`, l'aide est reliée au champ (`aria-describedby`), et un champ n'est signalé en erreur qu'après avoir été rempli (`:user-invalid`).
-- La vidéo a des sous-titres (`.vtt`). Comme elle n'a pas de son, ils décrivent ce qu'on voit.
+- La vidéo n'a pas de son, donc pas de sous-titres : il n'y a rien à transcrire. La légende sous la vidéo décrit ce qu'on y voit, pour les personnes qui ne la voient pas.
 - Les animations sont coupées si l'utilisateur l'a demandé (`prefers-reduced-motion`).
 - J'ai vérifié qu'aucune page ne déborde sur un écran de 320 px.
 
