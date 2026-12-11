@@ -47,11 +47,28 @@
   <main class="main" id="contenu">
 
     <section class="erreur" aria-labelledby="erreur-titre">
-      <p class="erreur__code">Erreur 404</p>
-      <h1 class="erreur__titre" id="erreur-titre">Cette prise n’existe pas.</h1>
-      <p class="erreur__texte">La page que vous cherchez a été démontée, comme nos blocs chaque mois. Revenez au sol et repartez d’ici :</p>
-      <a class="bouton" href="/index.html"><span>Retour à l’accueil</span><img class="bouton__icone" src="/medias/icones/fleche-inverse.svg" alt="" width="24" height="24"></a>
-      <a class="bouton bouton--secondaire" href="/cours.html"><span>Voir les cours</span><img class="bouton__icone" src="/medias/icones/fleche.svg" alt="" width="24" height="24"></a>
+      <p class="etiquette">Erreur 404</p>
+      <h1 class="erreur__titre" id="erreur-titre">Cette prise n’existe pas</h1>
+      <p class="erreur__texte chapo">La page que vous cherchez a peut-être été démontée, comme nos blocs chaque mois. Cherchez-la, ou repartez d’un endroit que vous connaissez.</p>
+
+      <form class="erreur__recherche" action="/cours.html" method="get" role="search">
+        <label class="erreur__label" for="recherche-404">Rechercher sur le site</label>
+        <div class="erreur__champ">
+          <img class="erreur__loupe" src="/medias/icones/recherche.svg" alt="" width="20" height="20">
+          <input class="erreur__input" id="recherche-404" name="q" type="search" placeholder="un cours, un horaire, un tarif…">
+        </div>
+        <button class="bouton" type="submit"><span>Rechercher</span><img class="bouton__icone" src="/medias/icones/recherche-inverse.svg" alt="" width="24" height="24"></button>
+      </form>
+
+      <nav class="secours" aria-labelledby="secours-titre">
+        <h2 class="secours__titre" id="secours-titre">Ou repartez d’une prise sûre</h2>
+        <ul class="secours__liste">
+          <li class="secours__item"><a class="secours__lien" href="/index.html">Accueil<img class="secours__icone" src="/medias/icones/fleche.svg" alt="" width="24" height="24"></a></li>
+          <li class="secours__item"><a class="secours__lien" href="/cours.html">Les cours<img class="secours__icone" src="/medias/icones/fleche.svg" alt="" width="24" height="24"></a></li>
+          <li class="secours__item"><a class="secours__lien" href="/l-association.html">L’association<img class="secours__icone" src="/medias/icones/fleche.svg" alt="" width="24" height="24"></a></li>
+          <li class="secours__item"><a class="secours__lien" href="/contact.html">Contact<img class="secours__icone" src="/medias/icones/fleche.svg" alt="" width="24" height="24"></a></li>
+        </ul>
+      </nav>
     </section>
   </main>
 

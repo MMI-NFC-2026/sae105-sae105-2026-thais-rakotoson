@@ -8,8 +8,9 @@
    4. Composants communs : bouton, étiquette, logo
    5. En-tête et menu
    6. Pied de page
-   7. Accueil
-   8. Préférences de l'utilisateur
+   7. Accueil (dont le carrousel)
+   8. Pages intérieures : cours, fiches, association, contact, mentions, 404
+   9. Préférences de l'utilisateur
    ========================================================================== */
 
 
@@ -39,6 +40,7 @@
   --bordure-inverse: #f8f6f1;
   --bordure-fine: 1px;
   --bordure-forte-ep: 2px;
+  --bordure-champ: #57534c;
 
   /* Polices */
   --police-titre: "Newsreader", Georgia, "Times New Roman", serif;
@@ -717,11 +719,327 @@ p {
 }
 
 
-/* L'ASSOCIATION ------------------------------------------------------------ */
+/* Carrousel des cours (activé par src/js/carrousel.js) */
+.carrousel.is-actif .carrousel__piste {
+  display: flex;
+  gap: var(--espace-m);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* place pour le contour de focus des cartes */
+  padding: 6px;
+  margin: -6px;
+  width: calc(100% + 12px);
+}
 
-/* Vidéo 16/9 */
+.carrousel.is-actif .carrousel__piste::-webkit-scrollbar {
+  display: none;
+}
+
+.carrousel.is-actif .cartes__item {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+/* Composant « Bouton carrousel » : 48 × 48 px */
+.carrousel__controles {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-xs);
+}
+
+.carrousel__controles[hidden] {
+  display: none;
+}
+
+.carrousel__btn {
+  display: grid;
+  place-items: center;
+  width: var(--cible-tactile);
+  height: var(--cible-tactile);
+  padding: 0;
+  background: var(--surface-page);
+  border: var(--bordure-fine) solid var(--bordure-discrete);
+  border-radius: var(--rayon-s);
+  cursor: pointer;
+  transition: border-color var(--duree);
+}
+
+.carrousel__btn:hover:not(:disabled) {
+  border-color: var(--bordure-forte);
+}
+
+.carrousel__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.carrousel__compteur {
+  min-width: 3rem;
+  font-size: var(--taille-xs);
+  text-align: center;
+  color: var(--texte-secondaire);
+}
+
+
+/* 8. PAGES INTÉRIEURES ------------------------------------------------------ */
+
+/* Fil d'Ariane : « Accueil / Les cours » en Petit */
+.ariane {
+  padding-top: var(--espace-m);
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+.ariane__liste {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ariane__item + .ariane__item::before {
+  content: "/";
+  margin-inline: var(--espace-xs);
+}
+
+.ariane__lien {
+  display: inline-block;
+  padding-block: var(--espace-s); /* zone de clic de 44 px de haut */
+  margin-block: calc(-1 * var(--espace-s));
+  color: var(--texte-secondaire);
+}
+
+.page__titre {
+  margin-top: var(--espace-l);
+}
+
+.page__intro {
+  margin-top: var(--espace-l);
+}
+
+/* --- Les cours --- */
+
+.filtres {
+  margin: var(--espace-l) var(--marge) 0;
+  padding: var(--espace-l);
+  background: var(--surface-encart);
+  border-radius: var(--rayon-s);
+}
+
+.filtres__groupe {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-m);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filtres__legende {
+  float: left; /* sinon la légende ne suit pas le flex du fieldset */
+  width: 100%;
+  margin-bottom: var(--espace-m);
+  padding: 0;
+  font-weight: 700;
+}
+
+.filtres__champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xs);
+  width: 100%;
+}
+
+.filtres__label,
+.formulaire__label,
+.erreur__label {
+  font-weight: 700;
+}
+
+/* Champs de saisie : 48 px, bordure 2 px « Bordure/Champ » */
+.filtres__select,
+.formulaire__input,
+.erreur__input {
+  width: 100%;
+  min-height: var(--cible-tactile);
+  padding: var(--espace-s);
+  font: inherit;
+  color: var(--texte-principal);
+  background-color: var(--surface-page);
+  border: var(--bordure-forte-ep) solid var(--bordure-champ);
+  border-radius: var(--rayon-s);
+}
+
+.compteur {
+  margin-top: var(--espace-l);
+  font-weight: 700;
+}
+
+.compteur__lien {
+  display: inline-block;
+  padding-block: var(--espace-s);
+}
+
+.main > .cartes {
+  margin-top: var(--espace-l);
+  padding-bottom: var(--espace-2xl);
+}
+
+.cartes__item[hidden] {
+  display: none;
+}
+
+/* --- Fiches de cours --- */
+
+.fiche {
+  padding-top: var(--espace-l);
+}
+
+.fiche > * + * {
+  margin-top: var(--espace-xl);
+}
+
+.fiche > .fiche__titre,
+.fiche > .fiche__chapo {
+  margin-top: var(--espace-s);
+}
+
+/* Défi de la charte : lettrine sur deux lignes du chapô */
+.fiche__chapo::first-letter {
+  -webkit-initial-letter: 2;
+  initial-letter: 2;
+  margin-right: var(--espace-xs);
+  font-family: var(--police-titre);
+  font-weight: 800;
+  color: var(--texte-accent);
+}
+
+/* Navigateurs sans initial-letter (Firefox) : lettrine flottante de 64 px */
+@supports not ((initial-letter: 2) or (-webkit-initial-letter: 2)) {
+  .fiche__chapo::first-letter {
+    float: left;
+    margin-top: 0.1em;
+    font-size: var(--taille-lettrine);
+    line-height: 0.9;
+  }
+}
+
+.fiche__photo,
+.plan {
+  margin-inline: 0;
+  margin-bottom: 0;
+}
+
+.fiche__img {
+  width: 100%;
+  height: 13rem; /* 208 px */
+  object-fit: cover;
+  border-radius: var(--rayon-s);
+}
+
+.fiche__legende {
+  margin-top: var(--espace-xs);
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+/* Infos pratiques : le titre n'est pas dans la maquette, il reste pour les lecteurs d'écran */
+.infos__titre {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.infos__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  margin: 0 0 var(--espace-xl);
+  padding: var(--espace-l);
+  background: var(--surface-encart);
+  border-radius: var(--rayon-s);
+}
+
+.infos__ligne {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xs);
+}
+
+/* Étiquette sans fond */
+.infos__terme {
+  font-size: var(--taille-xs);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texte-secondaire);
+}
+
+.infos__valeur {
+  margin: 0;
+  font-weight: 700;
+}
+
+.fiche__section > * + * {
+  margin-top: var(--espace-m);
+}
+
+/* Liste à coches */
+.fiche__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  padding: 0;
+  list-style: none;
+}
+
+.fiche__liste li {
+  display: flex;
+  gap: var(--espace-s);
+}
+
+.fiche__liste li::before {
+  content: "";
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  background: url("../../medias/icones/coche-accent.svg") center / contain no-repeat;
+}
+
+.galerie {
+  display: flex;
+  gap: var(--espace-xs);
+  padding: 0;
+  list-style: none;
+}
+
+.galerie__item {
+  flex: 1;
+  min-width: 0;
+}
+
+.galerie__img {
+  width: 100%;
+  height: 9.5rem; /* 152 px */
+  object-fit: cover;
+  border-radius: var(--rayon-s);
+}
+
+/* --- L'association --- */
+
 .video {
-  margin: var(--espace-l) 0 0;
+  margin: var(--espace-l) var(--marge) 0;
+  padding: 0;
 }
 
 .video__lecteur {
@@ -733,6 +1051,38 @@ p {
 
 .video__legende {
   margin-top: var(--espace-xs);
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+.section > p + p {
+  margin-top: calc(-1 * var(--espace-s)); /* paragraphes plus serrés que les blocs */
+}
+
+.equipe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-l);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.equipe__membre {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Titre/4 */
+.equipe__nom {
+  font-family: var(--police-titre);
+  font-size: var(--taille-m);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.equipe__role {
   font-size: var(--taille-xs);
   line-height: 1.45;
   color: var(--texte-secondaire);
@@ -763,8 +1113,194 @@ p {
   max-width: 150px;
 }
 
+/* --- Contact --- */
 
-/* 8. PRÉFÉRENCES DE L'UTILISATEUR ------------------------------------------ */
+.formulaire {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-l);
+  margin-top: var(--espace-l);
+}
+
+.formulaire__champ {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-2xs);
+  width: 100%;
+}
+
+.formulaire__input--message {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* Erreur seulement après que la personne a touché au champ */
+.formulaire__input:user-invalid {
+  border-color: var(--texte-accent);
+  outline: 1px solid var(--texte-accent);
+}
+
+.formulaire__aide {
+  font-size: var(--taille-xs);
+  line-height: 1.45;
+  color: var(--texte-secondaire);
+}
+
+.formulaire__case {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-s);
+}
+
+.formulaire__checkbox {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--action-fond);
+}
+
+.formulaire__case .formulaire__label {
+  font-size: var(--taille-xs);
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.adresse__bloc {
+  font-style: normal;
+}
+
+.adresse__liste {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.adresse__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--espace-xs);
+}
+
+.adresse__icone {
+  flex-shrink: 0;
+  margin-top: 0.2em;
+}
+
+.plan {
+  width: 100%;
+  margin-top: 0;
+}
+
+.plan__img {
+  width: 100%;
+  border-radius: var(--rayon-s);
+}
+
+/* --- Mentions légales --- */
+
+.section--serree {
+  gap: var(--espace-s);
+  padding-block: var(--espace-xl) 0;
+}
+
+.section--serree:last-child {
+  padding-bottom: var(--espace-2xl);
+}
+
+/* Titre/3 */
+.section__titre--petit {
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.credits {
+  margin: 0;
+  padding-left: var(--espace-l);
+}
+
+/* --- Page 404 --- */
+
+.erreur {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-l);
+  padding-block: var(--espace-l) var(--espace-2xl);
+}
+
+.erreur__recherche {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--espace-s);
+  width: 100%;
+}
+
+.erreur__champ {
+  position: relative;
+  width: 100%;
+}
+
+.erreur__loupe {
+  position: absolute;
+  top: 50%;
+  left: var(--espace-s);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.erreur__input {
+  padding-left: 2.75rem;
+  border-color: var(--bordure-forte);
+}
+
+.secours {
+  width: 100%;
+  margin-top: var(--espace-l);
+}
+
+/* Titre/3 */
+.secours__titre {
+  font-size: var(--taille-l);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.secours__liste {
+  margin: var(--espace-m) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.secours__item {
+  border-bottom: var(--bordure-fine) solid var(--bordure-discrete);
+}
+
+.secours__lien {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--cible-tactile);
+}
+
+.secours__icone {
+  transition: transform var(--duree);
+}
+
+.secours__lien:hover .secours__icone {
+  transform: translateX(4px);
+}
+
+
+/* 9. PRÉFÉRENCES DE L'UTILISATEUR ------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
   *,
