@@ -823,6 +823,12 @@ p {
 
 /* --- Les cours --- */
 
+/* Sur cette page, la liste est directement dans main : `.cartes { padding: 0 }`
+   lui retirait les marges de .main > *, et les cartes prenaient toute la largeur. */
+.main > .cartes {
+  padding-inline: var(--marge);
+}
+
 .filtres {
   margin: var(--espace-l) var(--marge) 0;
   padding: var(--espace-l);
@@ -1317,9 +1323,10 @@ body:has(.visionneuse[open]) {
 }
 
 /* Infos sur la séance d'essai, sous le formulaire */
-.essai {
-  margin-top: var(--espace-l);
-  padding-block: var(--espace-m);
+/* marges en margin et pas en padding : les deux traits s'arrêtent avec le texte */
+.main > .essai {
+  margin: var(--espace-l) var(--marge) 0;
+  padding: var(--espace-m) 0;
   border-block: var(--bordure-fine) solid var(--bordure-discrete);
 }
 
