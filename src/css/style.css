@@ -1167,6 +1167,62 @@ p {
   line-height: 1.45;
 }
 
+/* Questions pour la séance d'essai (ticket n° 2) : encart comme les filtres */
+.formulaire__groupe {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-m);
+  width: 100%;
+  margin: 0;
+  padding: var(--espace-l);
+  background: var(--surface-encart);
+  border: 0;
+  border-radius: var(--rayon-s);
+}
+
+.formulaire__legende {
+  float: left; /* la légende suit alors l'espacement du groupe */
+  width: 100%;
+  margin-bottom: var(--espace-m);
+  padding: 0;
+  font-weight: 700;
+}
+
+.formulaire__input--court {
+  max-width: 8rem;
+}
+
+.formulaire__choix {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.formulaire__choix .formulaire__label {
+  margin-bottom: var(--espace-2xs);
+  padding: 0;
+}
+
+.formulaire__choix .formulaire__case {
+  align-items: center;
+  min-height: var(--cible-tactile);
+}
+
+.formulaire__radio {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  accent-color: var(--action-fond);
+}
+
+/* Infos sur la séance d'essai, sous le formulaire */
+.essai {
+  margin-top: var(--espace-l);
+  padding-block: var(--espace-m);
+  border-block: var(--bordure-fine) solid var(--bordure-discrete);
+}
+
 .adresse__bloc {
   font-style: normal;
 }

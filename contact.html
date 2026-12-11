@@ -57,7 +57,7 @@
     <p class="page__intro chapo">Une question sur un cours, une séance d’essai, un anniversaire à la salle ? Écrivez-nous : nous répondons sous 48 heures.</p>
 
     <form class="formulaire" name="contact" method="post" action="index.html" data-netlify="true">
-      <p class="formulaire__aide">Tous les champs sont obligatoires, sauf le téléphone.</p>
+      <p class="formulaire__aide">Tous les champs sont obligatoires, sauf le téléphone et les questions sur la séance d’essai.</p>
 
       <div class="formulaire__champ">
         <label class="formulaire__label" for="nom">Nom</label>
@@ -85,6 +85,38 @@
         </select>
       </div>
 
+      <fieldset class="formulaire__groupe">
+        <legend class="formulaire__legende">Pour une séance d’essai (facultatif)</legend>
+
+        <div class="formulaire__champ">
+          <label class="formulaire__label" for="age">Âge de la personne qui grimpe</label>
+          <input class="formulaire__input formulaire__input--court" id="age" name="age" type="number" min="4" max="99" inputmode="numeric" aria-describedby="age-aide">
+          <p class="formulaire__aide" id="age-aide">De 4 à 99 ans.</p>
+        </div>
+
+        <div class="formulaire__champ">
+          <label class="formulaire__label" for="jour">Jour souhaité</label>
+          <select class="formulaire__input" id="jour" name="jour">
+            <option value="">Pas de préférence</option>
+            <option>Mercredi</option>
+            <option>Samedi</option>
+            <option>Dimanche</option>
+          </select>
+        </div>
+
+        <fieldset class="formulaire__choix">
+          <legend class="formulaire__label">A déjà grimpé ?</legend>
+          <div class="formulaire__case">
+            <input class="formulaire__radio" id="deja-oui" name="deja-grimpe" type="radio" value="oui">
+            <label for="deja-oui">Oui</label>
+          </div>
+          <div class="formulaire__case">
+            <input class="formulaire__radio" id="deja-non" name="deja-grimpe" type="radio" value="non">
+            <label for="deja-non">Non</label>
+          </div>
+        </fieldset>
+      </fieldset>
+
       <div class="formulaire__champ">
         <label class="formulaire__label" for="message">Message</label>
         <textarea class="formulaire__input formulaire__input--message" id="message" name="message" rows="6" required></textarea>
@@ -97,6 +129,8 @@
 
       <button class="bouton" type="submit">Envoyer le message</button>
     </form>
+
+    <p class="essai">La séance d’essai dure 1 h 30, chaussons et baudrier fournis : venez en tenue de sport. Elle coûte 10 €, déduits de l’adhésion si vous vous inscrivez.</p>
 
     <section class="section adresse" aria-labelledby="trouver-titre">
       <h2 class="section__titre" id="trouver-titre">Nous trouver</h2>
