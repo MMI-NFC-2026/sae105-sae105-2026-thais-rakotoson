@@ -1,10 +1,20 @@
 # Notes de projet
 
-Pour chaque section, note au fil de la semaine tes choix et tes difficultés : ce que tu as essayé, ce qui n’a pas marché, ce que tu as retenu. Quelques lignes suffisent, mais aucune section ne reste vide.
+Pour chaque section, note au fil de la semaine tes choix et tes difficultés : ce que tu as essayé, ce qui n’a pas marché, ce que tu as retenu. Quelques lignes suffisent, mais aucune section ne reste vide.
 
 ## La maquette
 
+- J'ai intégré les huit écrans de la maquette Figma (les sept pages et la 404) en reprenant ses variables : couleurs, tailles, espacements.
+- Ce qui manquait à la maquette, je l'ai ajouté dans Figma aussi, pour qu'elle reste fidèle au site : le champ de recherche du menu, les logos des partenaires, l'affiche de la vidéo et le plan d'accès.
+- La maquette annonçait une vidéo de « 1 min 10 ». Sur Pexels, les clips de salle de bloc font 20 à 30 secondes. J'en ai pris un de 28 s, et la légende donne la vraie durée.
+
 ## Le HTML
+
+- Chaque page a un seul `h1` et des titres dans l'ordre. J'ai choisi des balises qui ont du sens : `nav` pour le menu et le fil d'Ariane, `article` pour les cartes et les fiches, `dl` pour les infos pratiques, `address` pour les coordonnées, `figure` pour la vidéo et les témoignages.
+- L'en-tête et le pied de page sont identiques sur toutes les pages.
+- Les photos du kit ne correspondaient pas toujours à leur description, donc j'ai écrit les `alt` en regardant les images elles-mêmes.
+- La 404 utilise des chemins absolus (`/medias/…`), parce qu'elle peut s'afficher à n'importe quelle adresse du site.
+- Le formulaire de contact est prêt pour Netlify (`data-netlify="true"`).
 
 ## Le CSS
 
@@ -18,10 +28,41 @@ Pour chaque section, note au fil de la semaine tes choix et tes difficultés : 
 
 ## Le défi de ma charte
 
+- **Lettrine** sur le chapô des deux fiches de cours : `::first-letter` avec `initial-letter: 2`, en Newsreader 800 et en couleur accent, comme dans la maquette. Elle occupe exactement deux lignes du chapô.
+- Difficulté : Firefox ne connaît pas `initial-letter`. Avec `@supports not (…)`, je lui donne à la place une lettrine flottante de 64 px (`float: left`), presque identique.
+- La lettrine est faite en CSS, donc la première lettre reste dans le texte. Un lecteur d'écran lit « Un cours… » normalement, et pas « U… n cours ».
+- **Titres équilibrés** : `text-wrap: balance` sur tous les titres, pour éviter un mot tout seul sur la dernière ligne.
+- **Césure** : `hyphens: auto` sur les paragraphes. Elle ne marche que parce que les pages déclarent `lang="fr"`.
+
 ## L’accessibilité
+
+- Un lien d'évitement « Aller au contenu » apparaît au clavier.
+- Le contour de focus est visible partout, en clair sur les fonds sombres.
+- Toutes les cibles tactiles font au moins 44 px, et les boutons 48 px comme dans la maquette.
+- Menu : `aria-expanded`, fermeture avec Échap, et le reste de la page devient `inert` tant qu'il est ouvert.
+- Carrousel : les boutons s'appellent « Cours précédent » et « Cours suivant », et le compteur est lu par les lecteurs d'écran (`aria-live`). Au bout du carrousel, un bouton se désactive : le focus passe alors sur l'autre bouton au lieu de se perdre.
+- Formulaire : chaque champ a son `label`, l'aide est reliée au champ (`aria-describedby`), et un champ n'est signalé en erreur qu'après avoir été rempli (`:user-invalid`).
+- La vidéo a des sous-titres (`.vtt`). Comme elle n'a pas de son, ils décrivent ce qu'on voit.
+- Les animations sont coupées si l'utilisateur l'a demandé (`prefers-reduced-motion`).
+- J'ai vérifié qu'aucune page ne déborde sur un écran de 320 px.
 
 ## Le poids des pages
 
+- Les photos sont redimensionnées à 800 px de large (1200 px pour l'accroche) et compressées en JPEG.
+- Les icônes, les logos des partenaires et le plan d'accès sont en SVG, à moins de 2 Ko chacun.
+- `loading="lazy"` sur les images en bas de page, et `width` et `height` partout pour que la page ne saute pas pendant le chargement.
+- La vidéo pèse 3,7 Mo, mais elle a `preload="none"` : tant qu'on n'appuie pas sur lecture, seule son affiche (50 Ko) est chargée.
+- Je ne charge que quatre graisses de police.
+- Sans compter les polices, les pages pèsent de 39 Ko (mentions légales) à 373 Ko (les cours, avec ses six photos).
+
 ## Le JavaScript
+
+Trois scripts dans `src/js/`, chargés avec `defer`. Chacun commence par un commentaire qui donne l'adresse de la page où on le voit.
+
+- `menu.js` : le menu rétractable, sur toutes les pages.
+- `carrousel.js` : le carrousel des cours de l'accueil. Les cartes défilent au doigt grâce à `scroll-snap` en CSS, et le script ajoute les boutons et le compteur.
+- `filtres.js` : les filtres de la page des cours (public, niveau) et la recherche du menu (`cours.html?q=…`), sans tenir compte des accents.
+- Tout marche aussi sans JavaScript : les cartes restent l'une sous l'autre, le formulaire de filtre recharge la page, et les boutons du carrousel restent cachés (`hidden`).
+- Difficulté : le compteur du carrousel doit suivre aussi quand on fait défiler au doigt. Je retrouve la carte affichée à partir de `scrollLeft`, en comptant l'écart entre les cartes.
 
 ## L’IA
