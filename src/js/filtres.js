@@ -1,7 +1,7 @@
 /*
  * FILTRES ET RECHERCHE DES COURS
- * Visible sur la page des cours : https://devers-thais-rakotoson.netlify.app/cours.html
- * (et après une recherche depuis le menu, par exemple https://devers-thais-rakotoson.netlify.app/cours.html?q=enfants)
+ * Visible sur la page des cours : https://devers-escalade.netlify.app/cours.html
+ * (et après une recherche depuis le menu, par exemple https://devers-escalade.netlify.app/cours.html?q=enfants)
  *
  * Ce que fait ce script :
  *  - filtre les cartes selon le public et le niveau choisis, sans recharger la page ;

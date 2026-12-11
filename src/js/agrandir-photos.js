@@ -1,8 +1,8 @@
 /*
  * PHOTOS DES FICHES EN GRAND (ticket client n° 3)
  * Visible sur les deux fiches de cours :
- *   https://devers-thais-rakotoson.netlify.app/petits-grimpeurs.html
- *   https://devers-thais-rakotoson.netlify.app/technique-lecture-bloc.html
+ *   https://devers-escalade.netlify.app/petits-grimpeurs.html
+ *   https://devers-escalade.netlify.app/technique-lecture-bloc.html
  * (la grande photo et les deux photos de la galerie « En images »)
  *
  * Ce que fait ce script :
