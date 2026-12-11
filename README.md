@@ -12,7 +12,7 @@
 
 - **Nom** : Thais RAKOTOSON
 - **Groupe** : Gr B1
-- **URL du site** :
+- **URL du site** : https://devers-thais-rakotoson.netlify.app
 - **URL Figma** : https://www.figma.com/design/uUVLUy4H2Xst8nToy1cDWA
 
 Les quatre champs sont obligatoires. Complète l’adresse de ton site dès ta première mise en ligne.

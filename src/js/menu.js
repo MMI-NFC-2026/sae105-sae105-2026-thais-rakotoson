@@ -1,6 +1,6 @@
 /*
  * MENU RÉTRACTABLE
- * Visible sur toutes les pages, par exemple : https://[ton-domaine]/index.html
+ * Visible sur toutes les pages, par exemple : https://devers-thais-rakotoson.netlify.app/index.html
  * (bouton en haut à droite de l'en-tête)
  *
  * Ce que fait ce script :

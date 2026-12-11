@@ -1,6 +1,6 @@
 /*
  * CARROUSEL DES COURS
- * Visible sur la page d'accueil : https://[ton-domaine]/index.html
+ * Visible sur la page d'accueil : https://devers-thais-rakotoson.netlify.app/index.html
  * (section « Les cours de la saison »)
  *
  * Ce que fait ce script :

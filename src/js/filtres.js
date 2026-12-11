@@ -1,7 +1,7 @@
 /*
  * FILTRES ET RECHERCHE DES COURS
- * Visible sur la page des cours : https://[ton-domaine]/cours.html
- * (et après une recherche depuis le menu, par exemple https://[ton-domaine]/cours.html?q=enfants)
+ * Visible sur la page des cours : https://devers-thais-rakotoson.netlify.app/cours.html
+ * (et après une recherche depuis le menu, par exemple https://devers-thais-rakotoson.netlify.app/cours.html?q=enfants)
  *
  * Ce que fait ce script :
  *  - filtre les cartes selon le public et le niveau choisis, sans recharger la page ;
@@ -47,7 +47,8 @@ if (formulaire) {
     cartes.forEach(function (carte) {
       const bonPublic = choixPublic.value === '' || carte.dataset.public.split(' ').includes(choixPublic.value);
       const bonNiveau = choixNiveau.value === '' || carte.dataset.niveau === choixNiveau.value;
-      const bonMot = recherche === '' || simplifier(carte.textContent).includes(simplifier(recherche));
+      // On cherche dans le texte de la carte et dans son public (« enfants » trouve les Petits grimpeurs)
+      const bonMot = recherche === '' || simplifier(carte.textContent + ' ' + carte.dataset.public).includes(simplifier(recherche));
       const visible = bonPublic && bonNiveau && bonMot;
 
       carte.hidden = !visible;
